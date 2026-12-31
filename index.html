@@ -26,7 +26,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 html,body{height:100%}
 body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;--h:76px}
 h1,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.1;margin:0}p{margin:0 0 10px}a{color:inherit;text-underline-offset:3px}
-button{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--hot);outline-offset:-3px}
+button{font:inherit;color:inherit}:focus{outline:none}.keys :focus-visible{outline:3px solid var(--hot);outline-offset:-3px}
 .evf .go{min-height:44px;padding:8px 18px;border-radius:8px;border:2px solid light-dark(#d98a1f,#ffb45e);background:none;color:var(--ink);font-weight:700;cursor:pointer}
 body>header{flex:none;display:grid;grid-template-columns:56px 1fr 56px;align-items:center;background:#0a2030;color:#fff;padding:6px max(0px,calc(50vw - 450px))}
 h1{font-size:clamp(24px,7vw,32px);text-align:center}
@@ -63,6 +63,8 @@ const go=(i,smooth)=>{if(i<0||i>last)return;box.scrollTo({left:i*box.clientWidth
 box.addEventListener('scroll',()=>show(Math.max(0,Math.min(last,Math.round(box.scrollLeft/box.clientWidth)))),{passive:true});
 $('prev').onclick=()=>go(cur-1,true);$('next').onclick=()=>go(cur+1,true);
 addEventListener('keydown',e=>{if($('evd').open)return;if(e.key==='ArrowLeft')go(cur-1,true);if(e.key==='ArrowRight')go(cur+1,true)});
+// Focus rings only for keyboard use: closing the pop-up hands focus back to the page, which would otherwise ring the whole day after a tap.
+addEventListener('keydown',()=>document.documentElement.classList.add('keys'),true);addEventListener('pointerdown',()=>document.documentElement.classList.remove('keys'),true);
 let w=box.clientWidth;addEventListener('resize',()=>{if(box.clientWidth!==w){w=box.clientWidth;go(cur)}});
 // Camp time is UTC-7. A day runs 9 am to 3 am, so the small hours belong to the night before.
 const now=()=>{const h=(Date.now()-Date.UTC(2026,11,30,7))/36e5-3,d=Math.floor(h/24);return{d,at:h-d*24+3-9}};
